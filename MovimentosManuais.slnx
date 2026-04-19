@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MovimentosManuais.BLL/MovimentosManuais.BLL.csproj" />
+  <Project Path="MovimentosManuais.CrossCutting/MovimentosManuais.CrossCutting.csproj" />
+  <Project Path="MovimentosManuais.DAL/MovimentosManuais.DAL.csproj" />
+  <Project Path="MovimentosManuais.UI/MovimentosManuais.UI.csproj" />
+</Solution>

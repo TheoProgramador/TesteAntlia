@@ -1,0 +1,157 @@
+﻿@using MovimentosManuais.UI.ViewModels
+@model MovimentoManualViewModel
+
+
+<h3>Movimentos Manuais</h3>
+
+<form asp-action="Inserir" method="post">
+
+<div class="row mb-2">
+
+<div class="col-md-2">
+<label>Mês</label>
+<input asp-for="DatMes"
+class="form-control" />
+</div>
+
+<div class="col-md-2">
+<label>Ano</label>
+<input asp-for="DatAno"
+class="form-control" />
+</div>
+
+</div>
+
+<div class="row mb-2">
+
+<div class="col-md-4">
+
+<label>Produto</label>
+
+<select asp-for="CodProduto"
+class="form-select"
+id="produtoSelect">
+
+<option value="">Selecione</option>
+
+@foreach (var p in Model.Produtos)
+{
+<option value="@p.CodProduto">
+@p.DesProduto
+</option>
+}
+
+</select>
+
+</div>
+
+<div class="col-md-4">
+
+<label>Cosif</label>
+
+<select asp-for="CodCosif"
+class="form-select"
+id="cosifSelect">
+
+</select>
+
+</div>
+
+</div>
+
+<div class="row mb-2">
+
+<div class="col-md-3">
+
+<label>Valor</label>
+
+<input asp-for="ValValor"
+class="form-control" />
+
+</div>
+
+</div>
+
+<div class="row mb-3">
+
+<div class="col-md-6">
+
+<label>Descrição</label>
+
+<textarea asp-for="DesDescricao"
+class="form-control">
+</textarea>
+
+</div>
+
+</div>
+
+<button
+type="submit"
+class="btn btn-primary">
+
+Incluir
+
+</button>
+
+</form>
+
+    <hr />
+
+    <table
+    class="table table-striped">
+
+    <thead>
+
+    <tr>
+
+        <th>Mês</th>
+        <th>Ano</th>
+        <th>Produto</th>
+        <th>Nº</th>
+        <th>Descrição</th>
+        <th>Valor</th>
+
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    @foreach (var m in Model.Movimentos)
+    {
+        <tr>
+
+        <td>@m.DatMes</td>
+        <td>@m.DatAno</td>
+        <td>@m.DesProduto</td>
+        <td>@m.NumLancamento</td>
+        <td>@m.DesDescricao</td>
+        <td>@m.ValValor</td>
+
+        </tr>
+    }
+
+    </tbody>
+
+    </table>
+
+@section Scripts {
+    <script>
+        document
+        .getElementById("produtoSelect")
+        .addEventListener("change", function () {
+
+        var codProduto = this.value;
+
+        fetch("/Home/CarregarCosif?codProduto=" + codProduto)
+            .then(response => response.text())
+            .then(data => {
+
+            document
+                .getElementById("cosifSelect")
+                .innerHTML = data;
+            });
+        });
+    </script>
+}
